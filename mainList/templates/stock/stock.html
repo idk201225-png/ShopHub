@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акции и скидки - ShopHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ВСЕ СТИЛИ ОСТАЮТСЯ БЕЗ ИЗМЕНЕНИЙ (как в вашем файле) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #000000;
+            --primary-dark: #000000;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --discount: #ef4444;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: var(--dark); line-height: 1.6; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: white; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo i { font-size: 28px; }
+        .nav-links { display: flex; gap: 24px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 600; }
+        .header-actions { display: flex; gap: 20px; align-items: center; }
+        .action-btn { background: none; border: none; font-size: 20px; color: var(--dark); cursor: pointer; position: relative; transition: color 0.2s; }
+        .action-btn:hover { color: var(--primary); }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: var(--secondary); color: white; font-size: 12px; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .page-hero { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 60px 0; margin-bottom: 40px; }
+        .page-hero-content { text-align: center; max-width: 700px; margin: 0 auto; }
+        .page-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; }
+        .page-hero p { font-size: 1.1rem; opacity: 0.9; }
+        .filter-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 48px; }
+        .filter-btn { background: white; border: 1px solid var(--border); padding: 10px 24px; border-radius: 40px; font-weight: 500; cursor: pointer; transition: all 0.2s; color: var(--dark); }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; }
+        .product-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .product-image { height: 200px; background: var(--light-gray); display: flex; align-items: center; justify-content: center; position: relative; }
+        .product-image img { max-width: 80%; max-height: 80%; object-fit: contain; }
+        .discount-badge { position: absolute; top: 16px; left: 16px; background: var(--discount); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+        .hot-badge { position: absolute; top: 16px; right: 16px; background: #f59e0b; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
+        .product-info { padding: 20px; }
+        .product-info h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+        .product-info p { color: var(--gray); font-size: 0.9rem; margin-bottom: 12px; min-height: 48px; }
+        .price-container { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+        .old-price { color: var(--gray); text-decoration: line-through; font-size: 1rem; }
+        .new-price { font-size: 1.6rem; font-weight: 700; color: var(--discount); }
+        .add-to-cart { background: var(--primary); color: white; border: none; width: 100%; padding: 12px; border-radius: 40px; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
+        .add-to-cart:hover:not(:disabled) { background: var(--secondary); }
+        .add-to-cart:disabled { background: #9ca3af; cursor: not-allowed; }
+        .timer-banner { background: linear-gradient(110deg, #1e1e2f 0%, #2d2d44 100%); border-radius: 28px; padding: 50px 30px; margin: 40px 0; text-align: center; color: white; }
+        .timer-banner h2 { font-size: 2rem; margin-bottom: 16px; }
+        .timer-banner p { font-size: 1rem; opacity: 0.9; margin-bottom: 24px; }
+        .countdown { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+        .time-box { background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border-radius: 16px; padding: 12px 20px; min-width: 80px; }
+        .time-number { font-size: 2.2rem; font-weight: 800; line-height: 1; }
+        .time-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .newsletter { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 60px 0; margin: 40px 0 60px; border-radius: 20px; }
+        .newsletter-content { text-align: center; max-width: 600px; margin: 0 auto; }
+        .newsletter h2 { font-size: 2rem; font-weight: 700; margin-bottom: 16px; }
+        .newsletter p { margin-bottom: 24px; opacity: 0.9; }
+        .newsletter-form { display: flex; gap: 12px; max-width: 500px; margin: 0 auto; }
+        .newsletter-form input { flex: 1; padding: 14px 20px; border: none; border-radius: 8px; font-size: 1rem; }
+        .newsletter-form button { background: var(--secondary); color: white; border: none; padding: 0 28px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        footer { background: var(--dark); color: white; padding: 60px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-column h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 20px; position: relative; }
+        .footer-column h3::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 40px; height: 3px; background: var(--primary); }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #d1d5db; text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #374151; color: #9ca3af; font-size: 0.9rem; }
+        .loading { text-align: center; padding: 60px; grid-column: 1/-1; }
+        @media (max-width: 768px) { .page-hero h1 { font-size: 2rem; } .nav-links { display: none; } .countdown { gap: 12px; } .time-box { padding: 8px 12px; min-width: 60px; } .time-number { font-size: 1.5rem; } .newsletter-form { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <a class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                ShopHub
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'main' %}">Главная</a>
+                <a href="{% url 'catalog' %}">Каталог</a>
+                <a href="{% url 'stock' %}">Акции</a>
+                <a href="{% url 'about_us' %}">О нас</a>
+                <a href="{% url 'contacts' %}">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn" id="searchHeaderBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <form action="{% url 'account' %}">
+                    <button class="action-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                </form>
+                
+                <form action="{% url 'basket' %}">
+                    <button class="action-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <h1>🔥 Горячие акции и скидки</h1>
+        <p>Успейте купить товары с выгодой до 50%! Количество ограничено. Только лучшие предложения для вас.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-filter="all">Все акции</button>
+        <button class="filter-btn" data-filter="electronics">Электроника</button>
+        <button class="filter-btn" data-filter="clothing">Одежда</button>
+        <button class="filter-btn" data-filter="home">Дом и сад</button>
+        <button class="filter-btn" data-filter="sport">Спорт</button>
+    </div>
+
+    <div class="products" id="stockProducts">
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin" style="font-size: 48px;"></i>
+            <p>Загрузка акционных товаров...</p>
+        </div>
+    </div>
+
+    <div class="timer-banner">
+        <h2>⚡ Супер-распродажа заканчивается!</h2>
+        <p>Успейте заказать товары со скидкой до 50% до окончания таймера</p>
+        <div class="countdown" id="countdownTimer">
+            <div class="time-box"><span class="time-number" id="days">00</span><div class="time-label">Дней</div></div>
+            <div class="time-box"><span class="time-number" id="hours">00</span><div class="time-label">Часов</div></div>
+            <div class="time-box"><span class="time-number" id="minutes">00</span><div class="time-label">Минут</div></div>
+            <div class="time-box"><span class="time-number" id="seconds">00</span><div class="time-label">Секунд</div></div>
+        </div>
+    </div>
+
+    <div style="background: #fefce8; border-radius: 24px; padding: 32px; text-align: center; margin: 40px 0;">
+        <i class="fas fa-gift" style="font-size: 48px; color: var(--secondary); margin-bottom: 12px; display: inline-block;"></i>
+        <h3 style="font-size: 1.8rem; margin-bottom: 12px;">Подпишись и получи +5% скидку</h3>
+        <p style="color: var(--gray); max-width: 500px; margin: 0 auto 20px;">Подпишитесь на нашу рассылку и получите персональный промокод на дополнительную скидку 5% к любым акционным товарам.</p>
+        <form id="promoSubscribeForm" style="display: flex; gap: 12px; max-width: 450px; margin: 0 auto;" class="newsletter-form" method="post">
+            {% csrf_token %}
+            <input type="email" name="Email" placeholder="Ваш email" required>
+            <button type="submit" style="background: var(--secondary);">Получить промокод</button>
+        </form>
+    </div>
+</div>
+
+<section class="newsletter">
+    <div class="container newsletter-content">
+        <h2>📧 Будьте в курсе акций</h2>
+        <p>Подпишитесь на еженедельную рассылку и первыми узнавайте о новых скидках</p>
+        <form class="newsletter-form" id="mainNewsletter" method="post">
+            {% csrf_token %}
+            <input type="email" name="Email" placeholder="Ваш email адрес" required>
+            <button type="submit">Подписаться</button>
+        </form>
+    </div>
+</section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ShopHub</h3>
+                    <p style="color: #d1d5db; margin-top: 20px;">Лучший интернет-магазин с широким ассортиментом товаров и отличным сервисом.</p>
+                </div>
+                 <div class="footer-column">
+                <h3>Каталог</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'catalog' %}?category=electronics">Электроника</a></li>
+                    <li><a href="{% url 'catalog' %}?category=clothing">Одежда</a></li>
+                    <li><a href="{% url 'catalog' %}?category=home">Дом и сад</a></li>
+                    <li><a href="{% url 'catalog' %}?category=sport">Спорт</a></li>
+                    <li><a href="{% url 'catalog' %}?category=beauty">Красота</a></li>
+                </ul>
+            </div>
+                <div class="footer-column">
+                    <h3>Информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'about_us' %}">О нас</a></li>
+                        <li><a href="{% url 'delivery' %}">Доставка</a></li>
+                        <li><a href="{% url 'return' %}">Возврат</a></li>
+                        <li><a href="{% url 'help' %}">Помощь</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Тверская, 1</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@shophub.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    // ========== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (API + CSRF) ==========
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function apiFetch(url, options = {}) {
+        options.headers = {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json',
+            ...options.headers
+        };
+        return fetch(url, options);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // ========== ОБНОВЛЕНИЕ БЭЙДЖА ==========
+    function updateCartBadge() {
+        fetch('/api/cart/')
+            .then(res => res.json())
+            .then(data => {
+                const badge = document.getElementById('cartCount');
+                if (badge) badge.textContent = data.count || 0;
+            })
+            .catch(() => {});
+    }
+
+    // ========== ДОБАВЛЕНИЕ В КОРЗИНУ ЧЕРЕЗ API ==========
+    function handleAddToCart(e) {
+        const btn = e.currentTarget;
+        if (btn.disabled) return;
+        const productId = parseInt(btn.getAttribute('data-id'));
+        const productName = btn.getAttribute('data-name');
+
+        apiFetch('/api/cart/add/', {
+            method: 'POST',
+            body: JSON.stringify({ product_id: productId, quantity: 1 })
+        })
+        .then(res => res.json())
+        .then(() => {
+            updateCartBadge();
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> В корзине';
+            btn.disabled = true;
+            btn.style.background = '#10b981';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                btn.style.background = 'var(--primary)';
+            }, 1500);
+        })
+        .catch(err => {
+            console.error('Ошибка добавления в корзину:', err);
+            alert('Не удалось добавить товар в корзину');
+        });
+    }
+
+    function attachCartHandlers() {
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.removeEventListener('click', handleAddToCart);
+            btn.addEventListener('click', handleAddToCart);
+        });
+    }
+
+    // ========== ЗАГРУЗКА АКЦИОННЫХ ТОВАРОВ ==========
+    (async function loadSaleProducts() {
+        try {
+            const [productsRes, categoriesRes] = await Promise.all([
+                fetch('/api/products/?sale=true'),
+                fetch('/api/categories/')
+            ]);
+            const allProducts = await productsRes.json();
+            const categories = await categoriesRes.json();
+            const saleProducts = allProducts.filter(p => p.is_on_sale === true);
+            const container = document.getElementById('stockProducts');
+            if (!container) return;
+
+            if (saleProducts.length === 0) {
+                container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; background:white; border-radius:20px;">
+                    <i class="fas fa-tag" style="font-size:48px; color:var(--gray);"></i>
+                    <h3>Нет акционных товаров</h3>
+                    <p>Добавьте товары с отметкой "Акционный товар" в админ-панели</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = saleProducts.map(p => {
+                const discountPercent = p.discount_percent || (p.sale_price ? Math.round((1 - p.sale_price / p.price) * 100) : 20);
+                const salePrice = p.sale_price || Math.round(p.price * 0.8);
+                return `
+                    <div class="product-card" data-category="${p.category_slug}">
+                        <div class="product-image">
+                            <div class="discount-badge">-${discountPercent}%</div>
+                            ${p.is_bestseller ? '<div class="hot-badge"><i class="fas fa-fire"></i> Хит</div>' : ''}
+                            <img src="${p.image}" alt="${escapeHtml(p.name)}" onerror="this.src='https://placehold.co/200x200/4f46e5/white?text=${encodeURIComponent(p.name.slice(0,15))}'">
+                        </div>
+                        <div class="product-info">
+                            <h3>${escapeHtml(p.name)}</h3>
+                            <p>${escapeHtml(p.description.substring(0, 80))}${p.description.length > 80 ? '...' : ''}</p>
+                            <div class="price-container">
+                                <span class="old-price">${p.price.toLocaleString()} ₽</span>
+                                <span class="new-price">${salePrice.toLocaleString()} ₽</span>
+                            </div>
+                            <button class="add-to-cart" data-id="${p.id}" data-name="${escapeHtml(p.name)}" data-price="${salePrice}" ${!p.in_stock ? 'disabled' : ''}>
+                                <i class="fas fa-cart-plus"></i> ${p.in_stock ? 'В корзину' : 'Нет в наличии'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Обновляем фильтры: показываем только категории с акциями
+            const categoriesWithSales = [...new Set(saleProducts.map(p => p.category_slug))];
+            const filterContainer = document.getElementById('filterTabs');
+            if (filterContainer) {
+                let filterHtml = `<button class="filter-btn active" data-filter="all">Все акции</button>`;
+                categories.forEach(cat => {
+                    if (categoriesWithSales.includes(cat.slug)) {
+                        filterHtml += `<button class="filter-btn" data-filter="${cat.slug}">${cat.name}</button>`;
+                    }
+                });
+                filterContainer.innerHTML = filterHtml;
+                // Перепривязываем обработчики фильтров
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const filterValue = this.getAttribute('data-filter');
+                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        document.querySelectorAll('.product-card').forEach(product => {
+                            product.style.display = (filterValue === 'all' || product.getAttribute('data-category') === filterValue) ? 'block' : 'none';
+                        });
+                    });
+                });
+            }
+
+            attachCartHandlers();
+        } catch (error) {
+            console.error('Ошибка загрузки акций:', error);
+            document.getElementById('stockProducts').innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px;"><i class="fas fa-database" style="font-size:48px;"></i><h3>Ошибка загрузки</h3><p>Проверьте соединение с сервером</p></div>`;
+        }
+    })();
+
+    // ========== ТАЙМЕР ОБРАТНОГО ОТСЧЁТА (ВАШ ОРИГИНАЛЬНЫЙ) ==========
+    function getNextDeadline() {
+        let now = new Date();
+        let deadline = new Date();
+        deadline.setDate(now.getDate() + 3);
+        deadline.setHours(23, 59, 59, 999);
+        return deadline;
+    }
+    let deadline = getNextDeadline();
+    function updateCountdown() {
+        const now = new Date();
+        const diff = deadline - now;
+        if (diff <= 0) {
+            document.getElementById('days').innerText = '00';
+            document.getElementById('hours').innerText = '00';
+            document.getElementById('minutes').innerText = '00';
+            document.getElementById('seconds').innerText = '00';
+            return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (86400000)) / (3600000));
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ========== КНОПКА КОРЗИНЫ В ХЕДЕРЕ ==========
+    document.getElementById('cartBtn').addEventListener('click', function() {
+        fetch('/api/cart/')
+            .then(res => res.json())
+            .then(data => {
+                if (data.count > 0) {
+                    alert(`🛒 В корзине ${data.count} товаров на сумму ${data.total.toLocaleString()} ₽`);
+                } else {
+                    alert('Корзина пуста');
+                }
+            });
+    });
+
+    // ========== ПОИСК В ХЕДЕРЕ ==========
+        document.getElementById('searchHeaderBtn').addEventListener('click', function() {
+            const q = prompt('Введите поисковый запрос:');
+            if (q && q.trim()) {
+                window.location.href = `{% url 'catalog' %}?search=${encodeURIComponent(q.trim())}`;
+            }
+        });
+
+    // ========== ИНИЦИАЛИЗАЦИЯ ==========
+    // Обновляем бейдж при загрузке
+    updateCartBadge();
+</script>
+</body>
+</html>

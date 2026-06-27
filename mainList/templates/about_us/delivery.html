@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доставка - ShopHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --primary-dark: #000000;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--dark);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+
+        .page-hero-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .page-hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Delivery Methods */
+        .section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .method-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .method-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .method-icon i {
+            font-size: 40px;
+            color: var(--secondary);
+        }
+
+        .method-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .method-card .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 12px 0;
+        }
+
+        .method-card .time {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .method-card ul {
+            list-style: none;
+            text-align: left;
+            margin-top: 16px;
+        }
+
+        .method-card ul li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .method-card ul li i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        /* Zones Table */
+        .zones-section {
+            background: white;
+            border-radius: 28px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .zones-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .zones-table th, .zones-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .zones-table th {
+            background: var(--light-gray);
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .zones-table tr:hover {
+            background: var(--light-gray);
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: var(--light-gray);
+            border-radius: 24px;
+            padding: 30px;
+            margin: 40px 0;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .info-banner i {
+            font-size: 48px;
+            color: var(--secondary);
+        }
+
+        .info-banner .text {
+            flex: 1;
+        }
+
+        .info-banner .text h3 {
+            margin-bottom: 8px;
+        }
+
+        .info-banner .text p {
+            color: var(--gray);
+        }
+
+        /* FAQ */
+        .faq-section {
+            margin: 60px 0;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .faq-item p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 0;
+            margin: 40px 0 60px;
+            border-radius: 20px;
+        }
+
+        .newsletter-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .newsletter p {
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .zones-section {
+                padding: 20px;
+                overflow-x: auto;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .info-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <a class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                ShopHub
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'main' %}">Главная</a>
+                <a href="{% url 'catalog' %}">Каталог</a>
+                <a href="{% url 'stock' %}">Акции</a>
+                <a href="{% url 'about_us' %}">О нас</a>
+                <a href="{% url 'contacts' %}">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn" id="searchHeaderBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <form action="{% url 'account' %}">
+                    <button class="action-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                </form>
+                
+                <form action="{% url 'basket' %}">
+                    <button class="action-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <h1>Доставка</h1>
+        <p>Быстрая и удобная доставка по Москве, Санкт-Петербургу и всей России. Выберите оптимальный способ получить заказ.</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Способы доставки -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Способы доставки</h2>
+            <p>Мы предлагаем несколько вариантов, чтобы вы могли получить заказ максимально комфортно</p>
+        </div>
+        <div class="methods-grid">
+            <div class="method-card">
+                <div class="method-icon"><i class="fas fa-truck"></i></div>
+                <h3>Курьерская доставка</h3>
+                <div class="price">от 300 ₽</div>
+                <div class="time">Срок: 1–2 дня</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Доставка до двери</li>
+                    <li><i class="fas fa-check-circle"></i> Примерка перед оплатой</li>
+                    <li><i class="fas fa-check-circle"></i> Бесплатно при заказе от 2000 ₽</li>
+                </ul>
+            </div>
+            <div class="method-card">
+                <div class="method-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Пункты выдачи</h3>
+                <div class="price">от 200 ₽</div>
+                <div class="time">Срок: 2–3 дня</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Более 500 пунктов в РФ</li>
+                    <li><i class="fas fa-check-circle"></i> Удобное время работы</li>
+                    <li><i class="fas fa-check-circle"></i> Бесплатно от 1500 ₽</li>
+                </ul>
+            </div>
+            <div class="method-card">
+                <div class="method-icon"><i class="fas fa-box"></i></div>
+                <h3>Почта России</h3>
+                <div class="price">от 250 ₽</div>
+                <div class="time">Срок: 5–14 дней</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Доставка в отдалённые регионы</li>
+                    <li><i class="fas fa-check-circle"></i> Отслеживание по трек-номеру</li>
+                    <li><i class="fas fa-check-circle"></i> Бесплатно от 3000 ₽</li>
+                </ul>
+            </div>
+            <div class="method-card">
+                <div class="method-icon"><i class="fas fa-bicycle"></i></div>
+                <h3>Экспресс-доставка</h3>
+                <div class="price">от 500 ₽</div>
+                <div class="time">Срок: в день заказа</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> По Москве в пределах МКАД</li>
+                    <li><i class="fas fa-check-circle"></i> Заказ до 14:00 — доставка сегодня</li>
+                    <li><i class="fas fa-check-circle"></i> Точное время по согласованию</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Зоны и стоимость -->
+    <div class="zones-section">
+        <h2 style="margin-bottom: 20px;">🗺️ Зоны доставки и стоимость</h2>
+        <table class="zones-table">
+            <thead>
+                <tr><th>Зона</th><th>Города / Регионы</th><th>Стоимость</th><th>Сроки</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Зона 1</td><td>Москва (в пределах МКАД)</td><td>300 ₽ / бесплатно от 2000 ₽</td><td>1 день</td></tr>
+                <tr><td>Зона 2</td><td>Московская область (до 30 км от МКАД)</td><td>400 ₽ / бесплатно от 2500 ₽</td><td>1–2 дня</td></tr>
+                <tr><td>Зона 3</td><td>Санкт-Петербург</td><td>350 ₽ / бесплатно от 2000 ₽</td><td>1–2 дня</td></tr>
+                <tr><td>Зона 4</td><td>Крупные города РФ (Екатеринбург, Новосибирск, Казань, Нижний Новгород, Ростов-на-Дону)</td><td>450 ₽ / бесплатно от 3000 ₽</td><td>3–5 дней</td></tr>
+                <tr><td>Зона 5</td><td>Другие города и регионы России</td><td>от 500 ₽ / бесплатно от 4000 ₽</td><td>5–14 дней</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Важная информация -->
+    <div class="info-banner">
+        <i class="fas fa-gift"></i>
+        <div class="text">
+            <h3>Бесплатная доставка при заказе от 2000 ₽</h3>
+            <p>Для большинства регионов действует бесплатная доставка при сумме заказа выше указанной. Точные условия уточняйте при оформлении.</p>
+        </div>
+        <i class="fas fa-credit-card"></i>
+    </div>
+
+    <!-- Часто задаваемые вопросы -->
+    <div class="faq-section">
+        <div class="section-header">
+            <h2>Часто задаваемые вопросы</h2>
+            <p>Ответы на популярные вопросы о доставке</p>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h4>❓ Как отследить заказ?</h4>
+                <p>После отправки заказа вы получите SMS и email с трек-номером. Отслеживать можно в личном кабинете или на сайте службы доставки.</p>
+            </div>
+            <div class="faq-item">
+                <h4>❓ Можно ли изменить адрес доставки после оформления?</h4>
+                <p>Да, если заказ ещё не передан в службу доставки. Свяжитесь с нашей поддержкой по телефону или в чате.</p>
+            </div>
+            <div class="faq-item">
+                <h4>❓ Что делать, если товар не подошёл?</h4>
+                <p>Вы можете вернуть товар в течение 14 дней. Бесплатный возврат при заказе от 2000 ₽. Подробнее на странице «Возврат».</p>
+            </div>
+            <div class="faq-item">
+                <h4>❓ Доставляете ли вы в выходные?</h4>
+                <p>Да, курьерские службы работают в субботу и воскресенье. Пункты выдачи работают по расписанию, уточняйте на карте.</p>
+            </div>
+            <div class="faq-item">
+                <h4>❓ Нужно ли оплачивать доставку при возврате?</h4>
+                <p>При возврате качественного товара стоимость доставки не компенсируется. При браке — доставка за наш счёт.</p>
+            </div>
+            <div class="faq-item">
+                <h4>❓ Как заказать доставку в другой город?</h4>
+                <p>При оформлении заказа выберите нужный регион. Мы сотрудничаем с транспортными компаниями и Почтой России.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ShopHub</h3>
+                    <p style="color: #d1d5db; margin-top: 20px;">Лучший интернет-магазин с широким ассортиментом товаров и отличным сервисом.</p>
+                </div>
+                 <div class="footer-column">
+                <h3>Каталог</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'catalog' %}?category=electronics">Электроника</a></li>
+                    <li><a href="{% url 'catalog' %}?category=clothing">Одежда</a></li>
+                    <li><a href="{% url 'catalog' %}?category=home">Дом и сад</a></li>
+                    <li><a href="{% url 'catalog' %}?category=sport">Спорт</a></li>
+                    <li><a href="{% url 'catalog' %}?category=beauty">Красота</a></li>
+                </ul>
+            </div>
+                <div class="footer-column">
+                    <h3>Информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'about_us' %}">О нас</a></li>
+                        <li><a href="{% url 'delivery' %}">Доставка</a></li>
+                        <li><a href="{% url 'return' %}">Возврат</a></li>
+                        <li><a href="{% url 'help' %}">Помощь</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Тверская, 1</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@shophub.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopHub. Все права защищены.</p>
+            </div>
+        </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        let cartCount = 0;
+        const cartCountSpan = document.querySelector('.cart-count');
+        const actionBtns = document.querySelectorAll('.action-btn');
+
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input').value;
+                if (email && email.includes('@')) {
+                    alert('Спасибо за подписку! Будьте в курсе новостей доставки.');
+                    this.reset();
+                } else {
+                    alert('Пожалуйста, введите корректный email.');
+                }
+            });
+        }
+    });
+
+            document.getElementById('searchHeaderBtn').addEventListener('click', function() {
+            const q = prompt('Введите поисковый запрос:');
+            if (q && q.trim()) {
+                window.location.href = `{% url 'catalog' %}?search=${encodeURIComponent(q.trim())}`;
+            }
+        });
+</script>
+</body>
+</html>

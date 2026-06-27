@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Интернет магазин</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --primary-dark: #000000;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--dark);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 60px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: white;
+            color: white;
+            margin-left: 16px;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Categories Section */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .category-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Products Section */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            height: 200px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .hot-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #f59e0b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            min-height: 48px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .add-to-cart:hover:not(:disabled) {
+            background: var(--secondary);
+        }
+        .add-to-cart:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 0;
+            margin: 60px 0;
+            border-radius: 20px;
+        }
+
+        .newsletter-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .newsletter p {
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .newsletter-form button:hover {
+            background: #0da271;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            grid-column: 1/-1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content {
+                padding: 0 20px;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 250px;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                ShopHub
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'main' %}">Главная</a>
+                <a href="{% url 'catalog' %}">Каталог</a>
+                <a href="{% url 'stock' %}">Акции</a>
+                <a href="{% url 'about_us' %}">О нас</a>
+                <a href="{% url 'contacts' %}">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn" id="searchHeaderBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <form action="{% url 'account' %}">
+                    <button class="action-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                </form>
+                
+                <form action="{% url 'basket' %}">
+                    <button class="action-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Лучшие товары для вашего дома и офиса</h1>
+            <p>Откройте для себя широкий выбор качественных товаров по доступным ценам. Бесплатная доставка при заказе от 2000 рублей!</p>
+            <a href="{% url 'catalog' %}" class="btn">Начать покупки</a>
+            <a href="{% url 'stock' %}" class="btn btn-outline">Посмотреть акции</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Популярные категории</h2>
+                <p>Выберите категорию и найдите идеальные товары для себя</p>
+            </div>
+            <div class="categories" >
+                <a href="{% url 'catalog' %}?category=electronics">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3>Электроника</h3>
+                    </div>
+                </a>
+                
+                <a href="{% url 'catalog' %}?category=clothing">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h3>Одежда</h3>
+                    </div>
+                </a>
+               
+                <a href="{% url 'catalog' %}?category=home">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Дом и сад</h3>
+                    </div>
+                </a>
+                
+                <a href="{% url 'catalog' %}?category=sport">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3>Спорт</h3>
+                    </div> 
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Хиты продаж</h2>
+                <p>Самые популярные товары этой недели</p>
+            </div>
+            <div class="products" id="bestsellerProducts">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 48px;"></i>
+                    <p>Загрузка товаров...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter" method="post">
+        <div class="container newsletter-content">
+            <h2>Подпишитесь на рассылку</h2>
+            <p>Получайте эксклюзивные предложения, новости и советы первыми</p>
+            <form class="newsletter-form" method="post">
+                {% csrf_token %}
+                <input type="email" name="Email" placeholder="Ваш email адрес" required>
+                <button type="submit">Подписаться</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ShopHub</h3>
+                    <p style="color: #d1d5db; margin-top: 20px;">Лучший интернет-магазин с широким ассортиментом товаров и отличным сервисом.</p>
+                </div>
+                 <div class="footer-column">
+                <h3>Каталог</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'catalog' %}?category=electronics">Электроника</a></li>
+                    <li><a href="{% url 'catalog' %}?category=clothing">Одежда</a></li>
+                    <li><a href="{% url 'catalog' %}?category=home">Дом и сад</a></li>
+                    <li><a href="{% url 'catalog' %}?category=sport">Спорт</a></li>
+                    <li><a href="{% url 'catalog' %}?category=beauty">Красота</a></li>
+                </ul>
+            </div>
+                <div class="footer-column">
+                    <h3>Информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'about_us' %}">О нас</a></li>
+                        <li><a href="{% url 'delivery' %}">Доставка</a></li>
+                        <li><a href="{% url 'return' %}">Возврат</a></li>
+                        <li><a href="{% url 'help' %}">Помощь</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Тверская, 1</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@shophub.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (API + CSRF) ==========
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        function apiFetch(url, options = {}) {
+            options.headers = {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json',
+                ...options.headers
+            };
+            return fetch(url, options);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // ========== ОБНОВЛЕНИЕ БЭЙДЖА ==========
+        function updateCartBadge() {
+            fetch('/api/cart/')
+                .then(res => res.json())
+                .then(data => {
+                    const badge = document.getElementById('cartCount');
+                    if (badge) badge.textContent = data.count || 0;
+                })
+                .catch(() => {});
+        }
+
+        // ========== ДОБАВЛЕНИЕ В КОРЗИНУ ЧЕРЕЗ API ==========
+        function handleAddToCart(e) {
+            const btn = e.currentTarget;
+            if (btn.disabled) return;
+            const productId = parseInt(btn.getAttribute('data-id'));
+            const productName = btn.getAttribute('data-name');
+
+            apiFetch('/api/cart/add/', {
+                method: 'POST',
+                body: JSON.stringify({ product_id: productId, quantity: 1 })
+            })
+            .then(res => res.json())
+            .then(() => {
+                updateCartBadge();
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> В корзине';
+                btn.disabled = true;
+                btn.style.background = '#10b981';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                    btn.style.background = 'var(--primary)';
+                }, 1500);
+            })
+            .catch(err => {
+                console.error('Ошибка добавления в корзину:', err);
+                alert('Не удалось добавить товар в корзину');
+            });
+        }
+
+        function attachCartHandlers() {
+            document.querySelectorAll('#bestsellerProducts .add-to-cart').forEach(btn => {
+                btn.removeEventListener('click', handleAddToCart);
+                btn.addEventListener('click', handleAddToCart);
+            });
+        }
+
+        // ========== ЗАГРУЗКА ТОВАРОВ-ХИТОВ ==========
+        (async function loadBestsellers() {
+            try {
+                const response = await fetch('/api/products/');
+                const allProducts = await response.json();
+                const bestsellers = allProducts.filter(p => p.is_bestseller === true);
+                const container = document.getElementById('bestsellerProducts');
+                if (!container) return;
+
+                if (bestsellers.length === 0) {
+                    container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; background:white; border-radius:20px;">
+                        <i class="fas fa-fire" style="font-size:48px; color:var(--gray);"></i>
+                        <h3>Нет товаров-хитов</h3>
+                        <p>Отметьте товары как "Хит продаж" в админ-панели</p>
+                    </div>`;
+                    return;
+                }
+
+                container.innerHTML = bestsellers.map(p => {
+                    const price = p.sale_price && p.is_on_sale ? p.sale_price : p.price;
+                    return `
+                        <div class="product-card">
+                            <div class="product-image">
+                                <div class="hot-badge"><i class="fas fa-fire"></i> Хит</div>
+                                <img src="${p.image}" alt="${escapeHtml(p.name)}" onerror="this.src='https://placehold.co/200x200/4f46e5/white?text=${encodeURIComponent(p.name.slice(0,15))}'">
+                            </div>
+                            <div class="product-info">
+                                <h3>${escapeHtml(p.name)}</h3>
+                                <p>${escapeHtml(p.description.substring(0, 80))}${p.description.length > 80 ? '...' : ''}</p>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
+                                    <span class="price">${price.toLocaleString()} ₽</span>
+                                    ${p.is_on_sale && p.sale_price ? `<span style="text-decoration:line-through; color:var(--gray);">${p.price.toLocaleString()} ₽</span>` : ''}
+                                </div>
+                                <button class="add-to-cart" data-id="${p.id}" data-name="${escapeHtml(p.name)}" ${!p.in_stock ? 'disabled' : ''}>
+                                    <i class="fas fa-cart-plus"></i> ${p.in_stock ? 'В корзину' : 'Нет в наличии'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                attachCartHandlers();
+            } catch (error) {
+                console.error('Ошибка загрузки хитов:', error);
+                document.getElementById('bestsellerProducts').innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px;"><i class="fas fa-database" style="font-size:48px;"></i><h3>Ошибка загрузки</h3><p>Проверьте соединение с сервером</p></div>`;
+            }
+        })();
+
+        // ========== ПОИСК В ХЕДЕРЕ ==========
+        document.getElementById('searchHeaderBtn').addEventListener('click', function() {
+            const q = prompt('Введите поисковый запрос:');
+            if (q && q.trim()) {
+                window.location.href = `{% url 'catalog' %}?search=${encodeURIComponent(q.trim())}`;
+            }
+        });
+
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        updateCartBadge();
+    </script>
+</body>
+</html>

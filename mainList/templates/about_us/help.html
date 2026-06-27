@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощь - ShopHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --primary-dark: #000000;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--dark);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+
+        .page-hero-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .page-hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Help Content */
+        .help-section {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .help-sidebar {
+            width: 300px;
+            flex-shrink: 0;
+        }
+
+        .help-categories {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+
+        .help-categories h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .help-categories ul {
+            list-style: none;
+        }
+
+        .help-categories li {
+            margin-bottom: 12px;
+        }
+
+        .help-categories a {
+            text-decoration: none;
+            color: var(--gray);
+            transition: color 0.2s;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+
+        .help-categories a:hover, .help-categories a.active {
+            background: var(--light-gray);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .help-main {
+            flex: 1;
+        }
+
+        /* FAQ Accordion */
+        .faq-section {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .faq-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .accordion-header i {
+            transition: transform 0.3s;
+            color: var(--secondary);
+        }
+
+        .accordion-header.active i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-right: 20px;
+        }
+
+        .accordion-content p {
+            padding-bottom: 20px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Contact Cards */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .contact-card i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 16px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Contact Form */
+        .contact-form-section {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin: 40px 0;
+        }
+
+        .contact-form-section h2 {
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--light-gray);
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 0;
+            margin: 40px 0 60px;
+            border-radius: 20px;
+        }
+
+        .newsletter-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .newsletter p {
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .help-section {
+                flex-direction: column;
+            }
+            .help-sidebar {
+                width: 100%;
+            }
+            .help-categories {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .faq-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <a class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                ShopHub
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'main' %}">Главная</a>
+                <a href="{% url 'catalog' %}">Каталог</a>
+                <a href="{% url 'stock' %}">Акции</a>
+                <a href="{% url 'about_us' %}">О нас</a>
+                <a href="{% url 'contacts' %}">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn" id="searchHeaderBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <form action="{% url 'account' %}">
+                    <button class="action-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                </form>
+                
+                <form action="{% url 'basket' %}">
+                    <button class="action-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <h1>Помощь и поддержка</h1>
+        <p>Ответы на вопросы, контакты службы заботы и форма обратной связи — мы всегда рядом, чтобы помочь вам.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="help-section">
+        <!-- Sidebar -->
+        <aside class="help-sidebar">
+            <div class="help-categories">
+                <h3><i class="fas fa-question-circle"></i> Категории вопросов</h3>
+                <ul>
+                    <li><a href="#" data-category="order" class="category-link active">Заказ и оплата</a></li>
+                    <li><a href="#" data-category="delivery" class="category-link">Доставка</a></li>
+                    <li><a href="#" data-category="return" class="category-link">Возврат и обмен</a></li>
+                    <li><a href="#" data-category="account" class="category-link">Аккаунт и бонусы</a></li>
+                    <li><a href="#" data-category="other" class="category-link">Другие вопросы</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="help-main">
+            <!-- FAQ Accordion Section -->
+            <div class="faq-section" id="faqSection">
+                <h2>Часто задаваемые вопросы</h2>
+                <div id="faqContainer">
+                    <!-- Заказ и оплата -->
+                    <div class="faq-category" data-cat="order">
+                        <div class="accordion-item">
+                            <div class="accordion-header">Как оформить заказ? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Добавьте товары в корзину, перейдите в корзину, нажмите «Оформить заказ». Заполните контактные данные, выберите способ доставки и оплаты, затем подтвердите заказ. Вы получите подтверждение на email и SMS.</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">Какие способы оплаты доступны? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Мы принимаем банковские карты (Visa, MasterCard, МИР), онлайн-переводы через СБП, оплату при получении наличными или картой курьеру, а также Apple Pay и Google Pay.</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">Как получить скидку или промокод? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Подпишитесь на нашу рассылку — вы получите промокод на первый заказ. Также следите за акциями на сайте и в социальных сетях.</p></div>
+                        </div>
+                    </div>
+                    <!-- Доставка -->
+                    <div class="faq-category" data-cat="delivery" style="display: none;">
+                        <div class="accordion-item">
+                            <div class="accordion-header">Сколько стоит доставка? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Стоимость зависит от региона и способа доставки. От 200 ₽ до 500 ₽. При заказе от 2000 ₽ доставка бесплатная (кроме отдалённых регионов).</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">Как отследить заказ? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>После отправки заказа вы получите трек-номер на email и в SMS. Отслеживать можно в личном кабинете или на сайте службы доставки.</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">Что делать, если заказ не пришёл в срок? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Свяжитесь с нашей поддержкой по телефону или через форму обратной связи. Мы проверим статус и поможем решить проблему.</p></div>
+                        </div>
+                    </div>
+                    <!-- Возврат и обмен -->
+                    <div class="faq-category" data-cat="return" style="display: none;">
+                        <div class="accordion-item">
+                            <div class="accordion-header">Можно ли вернуть товар? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Да, в течение 14 дней с момента получения. Товар должен быть в оригинальной упаковке, без следов использования. Подробнее на странице «Возврат».</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">Кто оплачивает возврат? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>При возврате качественного товара стоимость обратной доставки оплачивает покупатель. Если товар бракованный — за наш счёт.</p></div>
+                        </div>
+                    </div>
+                    <!-- Аккаунт и бонусы -->
+                    <div class="faq-category" data-cat="account" style="display: none;">
+                        <div class="accordion-item">
+                            <div class="accordion-header">Как зарегистрироваться? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Нажмите на иконку пользователя в шапке сайта, выберите «Регистрация», заполните форму. Или используйте вход через социальные сети.</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">Что такое бонусная программа? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>За каждый заказ вы получаете бонусные баллы (5% от стоимости). Баллы можно использовать для оплаты до 30% следующего заказа.</p></div>
+                        </div>
+                    </div>
+                    <!-- Другие вопросы -->
+                    <div class="faq-category" data-cat="other" style="display: none;">
+                        <div class="accordion-item">
+                            <div class="accordion-header">Как связаться с поддержкой? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Вы можете позвонить по телефону +7 (495) 123-45-67, написать в онлайн-чат или заполнить форму на этой странице. Мы работаем ежедневно с 9:00 до 21:00.</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">Где находится пункт выдачи? <i class="fas fa-chevron-down"></i></div>
+                            <div class="accordion-content"><p>Список всех пунктов выдачи можно найти на странице «Доставка» в разделе «Пункты выдачи». Также адрес будет указан в письме после оформления заказа.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контакты поддержки -->
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>По телефону</h3>
+                    <p>Ежедневно 9:00–21:00</p>
+                    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Написать на почту</h3>
+                    <p>Ответ в течение 24 часов</p>
+                    <a href="mailto:support@shophub.ru">support@shophub.ru</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-telegram"></i>
+                    <h3>Telegram-бот</h3>
+                    <p>Быстрый ответ</p>
+                    <a href="#">@ShopHub_bot</a>
+                </div>
+            </div>
+
+            <!-- Форма обратной связи -->
+            <div class="contact-form-section">
+                <h2>Не нашли ответ? Напишите нам</h2>
+                <form id="supportForm" method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" id="helpName" name="uname" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="helpEmail" name="Email" placeholder="Email для ответа" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="helpTopic" name="reason_hl">
+                            <option value="order">Вопрос о заказе</option>
+                            <option value="delivery">Проблемы с доставкой</option>
+                            <option value="return">Возврат или обмен</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea type="text" name="problem" id="helpMessage" placeholder="Опишите вашу проблему..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить сообщение</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ShopHub</h3>
+                    <p style="color: #d1d5db; margin-top: 20px;">Лучший интернет-магазин с широким ассортиментом товаров и отличным сервисом.</p>
+                </div>
+                 <div class="footer-column">
+                <h3>Каталог</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'catalog' %}?category=electronics">Электроника</a></li>
+                    <li><a href="{% url 'catalog' %}?category=clothing">Одежда</a></li>
+                    <li><a href="{% url 'catalog' %}?category=home">Дом и сад</a></li>
+                    <li><a href="{% url 'catalog' %}?category=sport">Спорт</a></li>
+                    <li><a href="{% url 'catalog' %}?category=beauty">Красота</a></li>
+                </ul>
+            </div>
+                <div class="footer-column">
+                    <h3>Информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'about_us' %}">О нас</a></li>
+                        <li><a href="{% url 'delivery' %}">Доставка</a></li>
+                        <li><a href="{% url 'return' %}">Возврат</a></li>
+                        <li><a href="{% url 'help' %}">Помощь</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Тверская, 1</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@shophub.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopHub. Все права защищены.</p>
+            </div>
+        </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Accordion logic
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const isActive = this.classList.contains('active');
+                // Close all others in same category (optional)
+                document.querySelectorAll('.accordion-header').forEach(h => {
+                    if (h !== header && h.classList.contains('active')) {
+                        h.classList.remove('active');
+                        h.nextElementSibling.style.maxHeight = null;
+                    }
+                });
+                if (!isActive) {
+                    this.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    this.classList.remove('active');
+                    content.style.maxHeight = null;
+                }
+            });
+        });
+
+        // Category switching
+        const categoryLinks = document.querySelectorAll('.category-link');
+        const faqCategories = document.querySelectorAll('.faq-category');
+        categoryLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const cat = this.getAttribute('data-category');
+                categoryLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                faqCategories.forEach(category => {
+                    if (category.getAttribute('data-cat') === cat) {
+                        category.style.display = 'block';
+                    } else {
+                        category.style.display = 'none';
+                    }
+                });
+                // Reset all accordion states
+                document.querySelectorAll('.accordion-header').forEach(h => {
+                    h.classList.remove('active');
+                    h.nextElementSibling.style.maxHeight = null;
+                });
+            });
+        });
+
+        // Support form
+        const supportForm = document.getElementById('supportForm');
+        if (supportForm) {
+            supportForm.addEventListener('submit', function(e) {})
+
+        // Newsletter form
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input').value;
+                if (email && email.includes('@')) {
+                    alert('Спасибо за подписку! Будьте в курсе новостей.');
+                    this.reset();
+                } else {
+                    alert('Введите корректный email.');
+                }
+            });
+        }
+
+        // Header buttons
+        let cartCount = 0;
+        const cartCountSpan = document.querySelector('.cart-count');
+        const actionBtns = document.querySelectorAll('.action-btn');
+    }});
+
+            document.getElementById('searchHeaderBtn').addEventListener('click', function() {
+            const q = prompt('Введите поисковый запрос:');
+            if (q && q.trim()) {
+                window.location.href = `{% url 'catalog' %}?search=${encodeURIComponent(q.trim())}`;
+            }
+        });
+</script>
+</body>
+</html>
